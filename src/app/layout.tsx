@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://najat.dev"),
+  metadataBase: new URL("https://najatouhmou.vercel.app"),
   title: {
     default: "Najat Oudaoud Ouhmou — Data Science & Full-stack",
     template: "%s · Najat Oudaoud Ouhmou",

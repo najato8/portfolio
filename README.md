@@ -1,8 +1,8 @@
-# najat.dev — Personal Portfolio
+# Najat Ouhmou — Personal Portfolio
 
 My personal portfolio: who I am, what I've built, and how to reach me.
 
-**Live site:** _coming soon_
+**Live site:** [najatouhmou.vercel.app](https://najatouhmou.vercel.app)
 
 ## Stack
 
