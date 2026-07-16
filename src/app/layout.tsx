@@ -34,10 +34,15 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Najat Oudaoud Ouhmou" }],
   creator: "Najat Oudaoud Ouhmou",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Najat Oudaoud Ouhmou — Data Science & Full-stack",
     description:
       "Engineering student in Data Science, Big Data & AI at ENSIASD Morocco, with a full-stack background. Available for a June–July internship.",
+    url: "/",
+    siteName: "Najat Oudaoud Ouhmou",
     type: "website",
     locale: "fr_FR",
     alternateLocale: "en_US",
