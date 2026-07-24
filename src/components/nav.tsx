@@ -7,7 +7,7 @@ import { content } from "@/lib/content";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleToggle } from "@/components/locale-toggle";
 
-const SECTIONS = ["about", "projects", "skills", "experience", "education", "contact"] as const;
+const SECTIONS = ["about", "projects", "skills", "experience", "education", "beyond", "contact"] as const;
 
 export function Nav() {
   const { locale } = useLocale();

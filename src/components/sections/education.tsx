@@ -1,8 +1,28 @@
 "use client";
 
+import {
+  GraduationCap,
+  Mountain,
+  CalendarDays,
+  BookOpen,
+  Code2,
+  Trophy,
+  Target,
+} from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
 import { content } from "@/lib/content";
 import { SectionHeader } from "@/components/section-header";
+import { EducationCard } from "@/components/education/EducationCard";
+import { Stagger } from "@/components/motion/Stagger";
+import { Reveal } from "@/components/motion/Reveal";
+
+const STAT_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  years: CalendarDays,
+  institutions: BookOpen,
+  courses: Code2,
+  achievements: Trophy,
+  goal: Target,
+};
 
 export function Education() {
   const { locale } = useLocale();
@@ -11,33 +31,50 @@ export function Education() {
   return (
     <section id="education" className="py-20 sm:py-28 bg-muted/40">
       <div className="section-container">
-        <SectionHeader index="05" title={t.title} subtitle={t.subtitle} />
+        {/* Header + highlight box */}
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+          <SectionHeader index="05" title={t.title} subtitle={t.subtitle} />
 
-        <ol className="mt-12 relative border-l border-border max-w-3xl">
-          {t.items.map((item, i) => (
-            <li key={i} className="relative pl-8 pb-10 last:pb-0">
-              <span className="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-background bg-accent" />
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-base sm:text-lg font-semibold">{item.school}</h3>
-                <span className="font-mono text-xs text-muted-foreground">{item.dates}</span>
-              </div>
-              <p className="mt-1 text-sm text-accent">{item.degree}</p>
-              {item.notes.length > 0 && (
-                <ul className="mt-3 space-y-1.5">
-                  {item.notes.map((n) => (
-                    <li
-                      key={n}
-                      className="flex items-start gap-2 text-sm text-muted-foreground"
-                    >
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                      <span>{n}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
+          <Reveal
+            delay={0.1}
+            className="relative w-full max-w-md shrink-0 overflow-hidden rounded-[24px] border border-border bg-card/60 p-6 backdrop-blur-xl"
+          >
+            <Mountain className="pointer-events-none absolute -bottom-3 right-2 h-24 w-24 text-[#6C63FF]/10" />
+            <div className="flex items-start gap-3.5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#6C63FF]/10 text-[#6C63FF] ring-1 ring-inset ring-[#6C63FF]/15 dark:bg-[#6C63FF]/15">
+                <GraduationCap className="h-5 w-5" />
+              </span>
+              <p className="text-sm leading-relaxed text-muted-foreground">{t.highlight.body}</p>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Timeline */}
+        <Stagger className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+          {t.items.map((item) => (
+            <EducationCard key={item.id} item={item} />
           ))}
-        </ol>
+        </Stagger>
+
+        {/* Stats footer */}
+        <Reveal className="mt-10 rounded-[24px] border border-border bg-card/60 p-6 backdrop-blur-xl sm:p-8">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+            {t.stats.map((stat) => {
+              const Icon = STAT_ICONS[stat.id] ?? Target;
+              return (
+                <div key={stat.id} className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#6C63FF]/10 text-[#6C63FF] ring-1 ring-inset ring-[#6C63FF]/15 dark:bg-[#6C63FF]/15">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xl font-bold leading-none text-foreground">{stat.value}</p>
+                    <p className="mt-1 text-xs leading-tight text-muted-foreground">{stat.label}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

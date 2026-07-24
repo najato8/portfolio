@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/motion/Reveal";
+
 export function SectionHeader({
   index,
   title,
@@ -8,7 +10,7 @@ export function SectionHeader({
   subtitle?: string;
 }) {
   return (
-    <div>
+    <Reveal>
       <div className="flex items-center gap-3">
         <span className="font-mono text-xs text-accent">{index}</span>
         <div className="h-px flex-1 max-w-16 bg-border" />
@@ -17,6 +19,6 @@ export function SectionHeader({
       {subtitle && (
         <p className="mt-3 max-w-2xl text-base text-muted-foreground">{subtitle}</p>
       )}
-    </div>
+    </Reveal>
   );
 }
