@@ -136,8 +136,12 @@ export const socials = {
   resume: "/resume.pdf",
 };
 
-const projectLinksAthenaia: ProjectLink[] = [];
-const projectLinksIds: ProjectLink[] = [];
+const projectLinksAthenaia: ProjectLink[] = [
+  { label: "GitHub", href: "https://github.com/najato8/athenaia" },
+];
+const projectLinksIds: ProjectLink[] = [
+  { label: "GitHub", href: "https://github.com/najato8/detected-ai" },
+];
 const projectLinksStudent: ProjectLink[] = [
   { label: "GitHub", href: "https://github.com/najato8/student-management-app" },
 ];
@@ -150,7 +154,7 @@ const beyondImages = {
     "/beyond/ade-certificate.jpg",
     "/beyond/ade-presentation.jpg",
   ],
-  volunteering: ["/beyond/volunteering-team.jpg", "/beyond/volunteering-scout.jpg"],
+  volunteering: ["/beyond/volunteering-team.jpg"],
   creativeCommunity: ["/beyond/creative-donation.png", "/beyond/creative-talk.jpg"],
 };
 
@@ -529,7 +533,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
           id: "creative-community",
           category: "creative",
           period: "2022 – 2024",
-          title: "Communauté créative",
+          title: "Clubs universitaires",
           role: "Conceptrice d’activités",
           description:
             "J’ai conçu des activités créatives et éducatives qui encouragent l’apprentissage par le jeu et la découverte.",
@@ -928,7 +932,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
           id: "creative-community",
           category: "creative",
           period: "2022 – 2024",
-          title: "Creative Community",
+          title: "University Clubs",
           role: "Activity Designer",
           description:
             "Designed creative and educational activities that encourage learning through fun and discovery.",

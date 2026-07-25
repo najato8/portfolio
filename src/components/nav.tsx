@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
 import { content } from "@/lib/content";
@@ -33,8 +34,9 @@ export function Nav() {
       <div className="section-container flex h-16 items-center justify-between gap-4">
         <a
           href="#top"
-          className="font-mono text-sm font-semibold tracking-tight text-foreground"
+          className="flex items-center gap-2 font-mono text-sm font-semibold tracking-tight text-foreground"
         >
+          <Image src="/logo-mark.png" alt="" width={24} height={24} className="h-6 w-6" priority />
           najat<span className="text-accent">.</span>ouhmou
         </a>
 

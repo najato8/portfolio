@@ -48,9 +48,6 @@ export function BeyondDetail({ card }: { card: BeyondCardData }) {
           <h3 className="text-xl font-bold tracking-tight text-foreground">{card.title}</h3>
           <p className="text-sm font-semibold text-[#6C63FF]">{card.role}</p>
         </div>
-        <span className="ml-auto rounded-full bg-muted/70 px-3 py-1 font-mono text-xs text-muted-foreground">
-          {card.period}
-        </span>
       </div>
 
       <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{card.description}</p>

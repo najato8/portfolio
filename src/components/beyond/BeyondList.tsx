@@ -52,13 +52,6 @@ export function BeyondList({
                 <span className="block truncate text-sm font-bold tracking-tight">
                   {card.title}
                 </span>
-                <span
-                  className={`block truncate text-xs ${
-                    isActive ? "text-white/80" : "text-muted-foreground"
-                  }`}
-                >
-                  {card.period}
-                </span>
               </span>
 
               <ChevronRight
