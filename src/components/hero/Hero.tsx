@@ -51,7 +51,7 @@ export function Hero() {
 
             <h1 className="mt-7 text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
               <span className="block text-foreground">{t.headlineTop}</span>
-              <span className="block bg-gradient-to-r from-violet-600 via-violet-500 to-indigo-500 bg-clip-text text-transparent dark:from-violet-400 dark:via-violet-300 dark:to-indigo-300">
+              <span className="text-shimmer block bg-gradient-to-r from-violet-600 via-indigo-500 to-violet-600 bg-clip-text text-transparent dark:from-violet-400 dark:via-indigo-300 dark:to-violet-400">
                 {t.headlineBottom}
               </span>
             </h1>

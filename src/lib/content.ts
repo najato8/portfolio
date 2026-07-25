@@ -62,7 +62,8 @@ export type BeyondCard = {
   title: string;
   role: string;
   description: string;
-  artifacts: number;
+  /** Real photos/posters shown as artifact thumbnails (paths under /public). */
+  images: string[];
   skills: string[];
 };
 
@@ -113,8 +114,6 @@ export type ContentShape = {
     title: string;
     subtitle: string;
     highlight: { title: string; body: string };
-    artifactsLabel: string;
-    filters: { id: "all" | BeyondCategory; label: string }[];
     cards: BeyondCard[];
   };
   contact: {
@@ -143,6 +142,18 @@ const projectLinksStudent: ProjectLink[] = [
   { label: "GitHub", href: "https://github.com/najato8/student-management-app" },
 ];
 
+/** Real artifact photos for the Beyond section (same across locales). */
+const beyondImages = {
+  summerCamps: ["/beyond/summer-camp-2024.png", "/beyond/summer-camp-2025.png"],
+  studentAssociation: [
+    "/beyond/ade-bureau.jpg",
+    "/beyond/ade-certificate.jpg",
+    "/beyond/ade-presentation.jpg",
+  ],
+  volunteering: ["/beyond/volunteering-team.jpg", "/beyond/volunteering-scout.jpg"],
+  creativeCommunity: ["/beyond/creative-donation.png", "/beyond/creative-talk.jpg"],
+};
+
 export const content: Record<"fr" | "en", ContentShape> = {
   fr: {
     nav: {
@@ -163,7 +174,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
         "Je crois que l’Intelligence Artificielle doit aider chacun à passer moins de temps sur les tâches répétitives et plus de temps sur les problèmes qui comptent vraiment.",
       ctaJourney: "Découvrir mon parcours",
       ctaProjects: "Voir mes projets",
-      status: "Disponible pour un stage",
+      status: "Ouverte aux opportunités",
       location: "Souss-Massa, Maroc",
       avatarAlt: "Najat Oudaoud Ouhmou, étudiante ingénieure en IA",
       cards: [
@@ -480,14 +491,6 @@ export const content: Record<"fr" | "en", ContentShape> = {
         title: "Des expériences qui comptent",
         body: "Pas seulement des activités, mais des leçons qui restent avec moi.",
       },
-      artifactsLabel: "éléments",
-      filters: [
-        { id: "all", label: "Toutes les expériences" },
-        { id: "leadership", label: "Leadership" },
-        { id: "volunteering", label: "Bénévolat" },
-        { id: "community", label: "Communauté" },
-        { id: "creative", label: "Créativité" },
-      ],
       cards: [
         {
           id: "summer-camps",
@@ -497,7 +500,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
           role: "Animatrice de camps pour jeunes",
           description:
             "J’ai encadré des activités éducatives et récréatives pour des enfants et des adolescents dans plusieurs villes.",
-          artifacts: 3,
+          images: beyondImages.summerCamps,
           skills: ["Leadership", "Communication", "Créativité"],
         },
         {
@@ -508,7 +511,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
           role: "Présidente",
           description:
             "J’ai organisé des événements ayant eu un réel impact sur la vie du campus et l’engagement étudiant.",
-          artifacts: 2,
+          images: beyondImages.studentAssociation,
           skills: ["Leadership", "Organisation", "Travail d’équipe"],
         },
         {
@@ -519,7 +522,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
           role: "Bénévole en centre de santé",
           description:
             "J’ai accompagné le personnel médical et les patients par la traduction, l’orientation et l’aide administrative.",
-          artifacts: 2,
+          images: beyondImages.volunteering,
           skills: ["Empathie", "Responsabilité", "Service"],
         },
         {
@@ -530,7 +533,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
           role: "Conceptrice d’activités",
           description:
             "J’ai conçu des activités créatives et éducatives qui encouragent l’apprentissage par le jeu et la découverte.",
-          artifacts: 2,
+          images: beyondImages.creativeCommunity,
           skills: ["Créativité", "Résolution de problèmes", "Travail d’équipe"],
         },
       ],
@@ -570,7 +573,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
         "I believe Artificial Intelligence should help people spend less time on repetitive work and more time solving meaningful problems.",
       ctaJourney: "Explore My Journey",
       ctaProjects: "View Projects",
-      status: "Available for an internship",
+      status: "Open to opportunities",
       location: "Souss-Massa, Morocco",
       avatarAlt: "Najat Oudaoud Ouhmou, AI engineering student",
       cards: [
@@ -887,14 +890,6 @@ export const content: Record<"fr" | "en", ContentShape> = {
         title: "Experiences that matter",
         body: "Not just activities, but lessons that stay with me.",
       },
-      artifactsLabel: "artifacts",
-      filters: [
-        { id: "all", label: "All Experiences" },
-        { id: "leadership", label: "Leadership" },
-        { id: "volunteering", label: "Volunteering" },
-        { id: "community", label: "Community" },
-        { id: "creative", label: "Creative" },
-      ],
       cards: [
         {
           id: "summer-camps",
@@ -904,7 +899,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
           role: "Youth Camp Facilitator",
           description:
             "Led educational and recreational activities for children and teenagers across multiple cities.",
-          artifacts: 3,
+          images: beyondImages.summerCamps,
           skills: ["Leadership", "Communication", "Creativity"],
         },
         {
@@ -915,7 +910,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
           role: "President",
           description:
             "Organized events that had a real impact on campus life and student engagement.",
-          artifacts: 2,
+          images: beyondImages.studentAssociation,
           skills: ["Leadership", "Organization", "Teamwork"],
         },
         {
@@ -926,7 +921,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
           role: "Health Center Volunteer",
           description:
             "Supported medical staff and patients through translation, guidance and administrative assistance.",
-          artifacts: 2,
+          images: beyondImages.volunteering,
           skills: ["Empathy", "Responsibility", "Service"],
         },
         {
@@ -937,7 +932,7 @@ export const content: Record<"fr" | "en", ContentShape> = {
           role: "Activity Designer",
           description:
             "Designed creative and educational activities that encourage learning through fun and discovery.",
-          artifacts: 2,
+          images: beyondImages.creativeCommunity,
           skills: ["Creativity", "Problem Solving", "Teamwork"],
         },
       ],

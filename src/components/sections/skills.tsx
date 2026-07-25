@@ -33,13 +33,13 @@ export function Skills() {
   const t = content[locale].skills;
 
   return (
-    <section id="skills" className="py-20 sm:py-28 bg-muted/40">
+    <section id="skills" className="py-12 sm:py-16 bg-muted/40">
       <div className="section-container">
         {/* Header + highlight box */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <SectionHeader index="03" title={t.title} subtitle={t.subtitle} />
 
-          <Reveal delay={0.1} className="relative w-full max-w-md shrink-0 overflow-hidden rounded-[24px] border border-border bg-card/60 p-6 backdrop-blur-xl">
+          <Reveal delay={0.1} className="beam-border relative w-full max-w-md shrink-0 overflow-hidden rounded-[24px] border border-border bg-card/60 p-6 backdrop-blur-xl">
             <div className="flex items-start gap-3.5">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#6C63FF]/10 text-[#6C63FF] ring-1 ring-inset ring-[#6C63FF]/15 dark:bg-[#6C63FF]/15">
                 <Zap className="h-5 w-5" />

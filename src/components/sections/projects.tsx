@@ -11,7 +11,7 @@ export function Projects() {
   const t = content[locale].projects;
 
   return (
-    <section id="projects" className="py-20 sm:py-28">
+    <section id="projects" className="py-12 sm:py-16">
       <div className="section-container">
         <SectionHeader index="02" title={t.title} subtitle={t.subtitle} />
 

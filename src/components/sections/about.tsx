@@ -21,7 +21,7 @@ export function About() {
   const t = content[locale].about;
 
   return (
-    <section id="about" className="py-20 sm:py-28">
+    <section id="about" className="py-12 sm:py-16">
       <div className="section-container">
         <SectionHeader index="01" title={t.title} />
 

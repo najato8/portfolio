@@ -29,7 +29,7 @@ export function Education() {
   const t = content[locale].education;
 
   return (
-    <section id="education" className="py-20 sm:py-28 bg-muted/40">
+    <section id="education" className="py-12 sm:py-16 bg-muted/40">
       <div className="section-container">
         {/* Header + highlight box */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
@@ -37,7 +37,7 @@ export function Education() {
 
           <Reveal
             delay={0.1}
-            className="relative w-full max-w-md shrink-0 overflow-hidden rounded-[24px] border border-border bg-card/60 p-6 backdrop-blur-xl"
+            className="beam-border relative w-full max-w-md shrink-0 overflow-hidden rounded-[24px] border border-border bg-card/60 p-6 backdrop-blur-xl"
           >
             <Mountain className="pointer-events-none absolute -bottom-3 right-2 h-24 w-24 text-[#6C63FF]/10" />
             <div className="flex items-start gap-3.5">

@@ -11,7 +11,7 @@ export function Experience() {
   const t = content[locale].experience;
 
   return (
-    <section id="experience" className="py-20 sm:py-28">
+    <section id="experience" className="py-12 sm:py-16">
       <div className="section-container">
         <SectionHeader index="04" title={t.title} subtitle={t.subtitle} />
 

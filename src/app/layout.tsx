@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Najat Oudaoud Ouhmou — Data Science & Full-stack",
     description:
-      "Engineering student in Data Science, Big Data & AI at ENSIASD Morocco, with a full-stack background. Available for a June–July internship.",
+      "Engineering student in Data Science, Big Data & AI at ENSIASD Morocco, with a full-stack background.",
     url: "/",
     siteName: "Najat Oudaoud Ouhmou",
     type: "website",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Najat Oudaoud Ouhmou — Data Science & Full-stack",
     description:
-      "Engineering student in Data Science, Big Data & AI at ENSIASD Morocco. Available for a June–July internship.",
+      "Engineering student in Data Science, Big Data & AI at ENSIASD Morocco.",
   },
 };
 

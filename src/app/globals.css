@@ -155,6 +155,68 @@ body {
   animation-delay: var(--twinkle-delay, 0s);
 }
 
+/* ---------------------------------------------------------------------------
+   Border Beam — a light arc that travels around a card's rounded border.
+   (Inspired by Magic UI.) Sits on top of the existing border via a masked
+   conic-gradient ring, so it reads as a glowing highlight sweeping the edge.
+--------------------------------------------------------------------------- */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+.beam-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 300deg,
+    #8b5cf6 338deg,
+    #c4b5fd 350deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: beam-spin var(--beam-duration, 6s) linear infinite;
+  pointer-events: none;
+}
+
+/* Animated gradient text — for the hero headline + contact email. Pair with a
+   Tailwind bg-gradient + bg-clip-text; this just drifts the gradient. */
+@keyframes gradient-shift {
+  to {
+    background-position: 200% center;
+  }
+}
+.text-shimmer {
+  background-size: 200% auto;
+  animation: gradient-shift 5s linear infinite;
+}
+
+/* Faint dot matrix used as a decorative panel background (Contact). */
+.dot-pattern {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--accent) 22%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 75%);
+}
+
 /* Soft dotted grid used behind the hero — intentionally very faint */
 .hero-grid {
   background-image: radial-gradient(
@@ -173,7 +235,12 @@ body {
   .hero-blob,
   .hero-spin-slow,
   .hero-dash,
-  .hero-twinkle {
+  .hero-twinkle,
+  .text-shimmer {
     animation: none !important;
+  }
+  .beam-border::after {
+    animation: none !important;
+    opacity: 0;
   }
 }
