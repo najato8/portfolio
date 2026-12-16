@@ -1,0 +1,108 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{a4paper, left=1.2cm, right=1.2cm, top=1.5cm, bottom=1.5cm}
+\pagestyle{empty}
+
+\definecolor{accent}{RGB}{0, 112, 192}
+\definecolor{lightgray}{RGB}{100, 100, 100}
+
+\titleformat{\section}
+  {\bfseries\large\color{accent}}
+  {}{0em}{}
+  [\titlerule]
+\titlespacing{\section}{0pt}{8pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  linkcolor=accent,
+  pdftitle={CV -- Najat Oudaoud Ouhmou},
+  pdfauthor={Najat Oudaoud Ouhmou}
+}
+
+\begin{document}
+
+\begin{minipage}[t]{0.9\textwidth}
+  {\Huge \textbf{Najat OUDAOUD OUHMOU}} \\[2pt]
+  {\large \textcolor{lightgray}{Élève ingénieure en Data Science, Big Data \& IA -- ENSIASD}} \\[8pt]
+\end{minipage}
+
+\vspace{4pt}
+\href{mailto:najatoudaoudouhmou@gmail.com}{najatoudaoudouhmou@gmail.com} $\cdot$
++212~6~43~37~98~39 $\cdot$
+Taroudant, Maroc \\
+Portfolio~: \href{https://najatouhmou.vercel.app}{najatouhmou.vercel.app} $\cdot$
+\href{https://www.linkedin.com/in/najat-oudaoud-ouhmou}{linkedin.com/in/najat-oudaoud-ouhmou} $\cdot$
+\href{https://github.com/najato8}{github.com/najato8}
+
+\vspace{4pt}
+
+\section{Profil}
+Élève ingénieure en Sciences des Données, Big Data \& IA. J'ai construit des modèles de Machine Learning (détection d'intrusion réseau, estimation de prix immobiliers) et un pipeline de données en temps réel avec Kafka et Spark, et j'ai fait deux stages en développement. Je cherche un \textbf{stage de 2 mois en Data / IA à partir de début juin 2027}, au Maroc ou à l'étranger.
+
+\section{Formation}
+
+\textbf{École Nationale Supérieure de l'Intelligence Artificielle et Sciences des Données (ENSIASD)} \\
+Cycle ingénieur en Sciences des Données, Big Data \& IA (SDBDIA) -- Taroudant \hfill Oct. 2025 -- Juin 2028
+
+\vspace{2pt}
+\textbf{École Supérieure de Technologie -- Guelmim} \\
+DUT Génie Informatique \hfill Oct. 2023 -- Juin 2025
+
+\section{Projets Data \& IA}
+
+\textbf{Détection d'intrusion réseau en temps réel} | PFE de DUT, équipe de 3
+  \hfill {\small\href{https://github.com/najato8/detected-ai}{github.com/najato8/detected-ai}} \\
+-- Capture du trafic avec Scapy et comparaison de 3 modèles~; SVM retenu~: 85~\% d'exactitude, 93~\% de précision \\
+-- Mon rôle~: développement de l'application web (Flask, WebSockets) et intégration du modèle, en binôme \\
+-- Alertes en direct sur un tableau de bord web
+
+\vspace{4pt}
+\textbf{Pipeline e-commerce en temps réel} | Big Data
+  \hfill {\small\href{https://github.com/najato8/ecommerce-realtime-pipeline}{github.com/najato8/ecommerce-realtime-pipeline}} \\
+-- Commandes envoyées par un producteur Python dans Kafka, traitées par Spark Streaming en micro-lots de 5~s \\
+-- Stockage dans HDFS~; 1~963 commandes analysées et visualisées par pays et par produit
+
+\vspace{4pt}
+\textbf{Estimation des prix immobiliers} | Formation Orange Digital Center
+  \hfill {\small\href{https://github.com/najato8/bangalore-house-prices}{github.com/najato8/bangalore-house-prices}} \\
+-- Nettoyage de 13~320 annonces et comparaison de 3 modèles~; R\textsuperscript{2} de 0,85 sur les données de test \\
+-- Modèle servi par une API Flask, avec une interface web (HTML, JavaScript) pour estimer un prix
+
+\section{Expérience professionnelle}
+
+\textbf{Stagiaire développeuse full-stack} | EST Guelmim \hfill Avr. 2025 -- Mai 2025 \\
+-- Développement en autonomie d'ATHÉNAÏA, application multi-plateforme de gestion de stocks et de commandes \\
+-- API REST avec Flask et MySQL, authentification pour 3 profils d'utilisateurs, interface Flutter
+
+\vspace{4pt}
+\textbf{Stagiaire développeuse web} | Expert Sud Agency, à distance \hfill Juil. 2024 -- Août 2024 \\
+-- Site vitrine complet en HTML5 et CSS3, réalisé en autonomie
+
+\section{Compétences}
+
+\textbf{Langages~:} Python, SQL, Java \\
+\textbf{Data \& ML~:} pandas, NumPy, scikit-learn, Matplotlib, statistiques \\
+\textbf{Big Data~:} Kafka, Spark Streaming, Hadoop / HDFS \\
+\textbf{Bases de données~:} MySQL, PostgreSQL, Oracle, NoSQL \\
+\textbf{Développement~:} Flask, FastAPI, API REST, Spring Boot, Flutter, HTML, CSS, JavaScript \\
+\textbf{Outils~:} Git, GitHub, Docker, Linux \\
+\textbf{Langues~:} arabe (langue maternelle), français (B2), anglais (B2)
+
+\section{Engagement}
+-- Présidente de l'association des étudiants, EST Guelmim \hfill 2023 -- 2024 \\
+-- Animatrice de colonies de vacances~: encadrement d'enfants et d'adolescents \hfill 2024 \\
+-- Bénévole dans un centre de santé \hfill 2023
+
+\end{document}

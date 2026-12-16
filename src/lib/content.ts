@@ -92,7 +92,8 @@ export const socials = {
   email: "najatoudaoudouhmou@gmail.com",
   github: "https://github.com/najato8",
   linkedin: "https://www.linkedin.com/in/najat-oudaoud-ouhmou",
-  resume: "/resume.pdf",
+  /** The CV in the language the visitor is reading. */
+  resume: { fr: "/resume.pdf", en: "/resume-en.pdf" } satisfies Record<Locale, string>,
 };
 
 /* Images and links are the same in both languages. */
@@ -124,7 +125,6 @@ const repos = {
   detectedAi: "https://github.com/najato8/detected-ai",
   pipeline: "https://github.com/najato8/ecommerce-realtime-pipeline",
   housePrices: "https://github.com/najato8/bangalore-house-prices",
-  housePricesDemo: "https://najat.pythonanywhere.com/",
   athenaia: "https://github.com/najato8/athenaia",
   student: "https://github.com/najato8/student-management-app",
 };
@@ -209,12 +209,11 @@ export const content: Record<Locale, ContentShape> = {
           title: "Estimation des prix immobiliers",
           problem:
             "Estimer le prix d'un logement à Bangalore à partir de sa surface, ses pièces et son quartier.",
-          did: "Nettoyage de 13 320 annonces, 3 modèles comparés, API Flask et site déployés.",
-          result: "R² de 0,85 sur les données de test, démo accessible en ligne.",
+          did: "Nettoyage de 13 320 annonces, 3 modèles comparés, API Flask et interface web pour estimer un prix.",
+          result: "R² de 0,85 sur les données de test.",
           tech: tech.housePrices,
           image: { ...images.housePrices, alt: "Capture de l'application d'estimation des prix" },
           code: repos.housePrices,
-          demo: repos.housePricesDemo,
         },
       ],
       others: [
@@ -370,12 +369,11 @@ export const content: Record<Locale, ContentShape> = {
           tag: "Machine Learning · Orange Digital Center training",
           title: "House price estimation",
           problem: "Estimate the price of a home in Bangalore from its area, rooms and neighbourhood.",
-          did: "Cleaned 13,320 listings, compared 3 models, deployed a Flask API and website.",
-          result: "R² of 0.85 on the test set, live demo online.",
+          did: "Cleaned 13,320 listings, compared 3 models, built a Flask API and a web page to estimate a price.",
+          result: "R² of 0.85 on the test set.",
           tech: tech.housePrices,
           image: { ...images.housePrices, alt: "Screenshot of the price estimation app" },
           code: repos.housePrices,
-          demo: repos.housePricesDemo,
         },
       ],
       others: [

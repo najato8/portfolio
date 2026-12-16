@@ -37,7 +37,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <LocaleToggle />
           <a
-            href={socials.resume}
+            href={socials.resume[locale]}
             className="ms-2 hidden min-h-10 items-center rounded-lg border-[1.5px] border-accent px-4 text-sm font-semibold text-accent hover:bg-tint sm:inline-flex"
           >
             {t.cv}
@@ -70,7 +70,7 @@ export function SiteHeader() {
               </li>
             ))}
             <li>
-              <a href={socials.resume} className="flex min-h-12 items-center font-semibold text-accent">
+              <a href={socials.resume[locale]} className="flex min-h-12 items-center font-semibold text-accent">
                 {t.cv}
               </a>
             </li>

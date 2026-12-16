@@ -42,7 +42,7 @@ export function Hero() {
             <ArrowDown className="size-[18px]" aria-hidden="true" />
           </a>
           <a
-            href={socials.resume}
+            href={socials.resume[locale]}
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border-[1.5px] border-line bg-surface px-6 font-semibold text-ink hover:border-accent"
           >
             <Download className="size-[18px]" aria-hidden="true" />
