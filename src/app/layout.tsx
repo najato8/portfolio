@@ -1,73 +1,51 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/components/providers";
+import { LocaleProvider } from "@/lib/locale-context";
+import { content } from "@/lib/content";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
 });
+
+const { meta } = content.fr;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://najatouhmou.vercel.app"),
-  title: {
-    default: "Najat Oudaoud Ouhmou — Data Science & Full-stack",
-    template: "%s · Najat Oudaoud Ouhmou",
-  },
-  description:
-    "Portfolio of Najat Oudaoud Ouhmou — engineering student in Data Science, Big Data & AI at ENSIASD Morocco, with a full-stack background in Java/Spring, Flutter, and Python.",
-  keywords: [
-    "Najat Oudaoud Ouhmou",
-    "Data Science",
-    "Machine Learning",
-    "Full-stack",
-    "Spring Boot",
-    "Flutter",
-    "ENSIASD",
-    "Morocco",
-    "Portfolio",
-  ],
+  title: meta.title,
+  description: meta.description,
   authors: [{ name: "Najat Oudaoud Ouhmou" }],
-  creator: "Najat Oudaoud Ouhmou",
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Najat Oudaoud Ouhmou — Data Science & Full-stack",
-    description:
-      "Engineering student in Data Science, Big Data & AI at ENSIASD Morocco, with a full-stack background.",
+    title: meta.title,
+    description: meta.description,
     url: "/",
     siteName: "Najat Oudaoud Ouhmou",
     type: "website",
     locale: "fr_FR",
     alternateLocale: "en_US",
+    images: [{ url: "/najat.jpg", width: 800, height: 800, alt: "Najat Oudaoud Ouhmou" }],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Najat Oudaoud Ouhmou — Data Science & Full-stack",
-    description:
-      "Engineering student in Data Science, Big Data & AI at ENSIASD Morocco.",
+    card: "summary",
+    title: meta.title,
+    description: meta.description,
+    images: ["/najat.jpg"],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="fr"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        <Providers>{children}</Providers>
+    <html lang="fr" className={`${inter.variable} ${jakarta.variable} antialiased`}>
+      <body className="min-h-dvh">
+        <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>
   );

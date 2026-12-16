@@ -1,246 +1,77 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
+/* Palette "Framboise": one accent color, soft pink neutrals. */
 :root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
-  --muted: #f5f5f4;
-  --muted-foreground: #57534e;
-  --border: #e7e5e4;
-  --card: #ffffff;
-  --accent: #7c3aed;
-  --accent-foreground: #ffffff;
-  --ring: #8b5cf6;
-}
-
-.dark {
-  --background: #0a0a0a;
-  --foreground: #f5f5f4;
-  --muted: #1c1917;
-  --muted-foreground: #a8a29e;
-  --border: #292524;
-  --card: #131311;
-  --accent: #a78bfa;
-  --accent-foreground: #1e1b4b;
-  --ring: #a78bfa;
+  --page: #fdf8fa;
+  --surface: #ffffff;
+  --ink: #2b1a23;
+  --muted: #6e5864;
+  --line: #f0dfe6;
+  --accent: #b42d62;
+  --accent-hover: #8f2250;
+  --tint: #fbe9f0;
+  --tint-ink: #7e1c43;
+  --slot: #f8eaf0;
+  --band: #3d1129;
+  --band-muted: #f2c6d7;
+  --band-line: #7a3a5a;
+  --available: #e3f5ea;
+  --available-ink: #0b5e33;
+  --available-dot: #16a34a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-card: var(--card);
+  --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-ring: var(--ring);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent-hover: var(--accent-hover);
+  --color-tint: var(--tint);
+  --color-tint-ink: var(--tint-ink);
+  --color-slot: var(--slot);
+  --color-band: var(--band);
+  --color-band-muted: var(--band-muted);
+  --color-band-line: var(--band-line);
+  --color-available: var(--available);
+  --color-available-ink: var(--available-ink);
+  --color-available-dot: var(--available-dot);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
 }
 
 html {
-  /* Smooth scrolling for anchor links is handled in JS (SmoothScroll) for a
-     tuned, distance-aware feel; keep native behavior instant to avoid conflict. */
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: var(--tint);
+  color: var(--tint-ink);
 }
 
-.section-container {
-  max-width: 72rem;
+.container-page {
+  max-width: 70rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
 
 @media (min-width: 640px) {
-  .section-container {
-    padding-inline: 2rem;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Hero ambient animations (continuous / decorative). Interaction + entrance
-   animations are handled by Framer Motion in the components.
---------------------------------------------------------------------------- */
-
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-16px);
-  }
-}
-
-@keyframes hero-blob {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(24px, -18px) scale(1.08);
-  }
-  66% {
-    transform: translate(-18px, 20px) scale(0.94);
-  }
-}
-
-@keyframes hero-spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes float-card {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
-
-@keyframes hero-dash {
-  to {
-    stroke-dashoffset: -1000;
-  }
-}
-
-@keyframes hero-twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.35);
-  }
-}
-
-.hero-float {
-  animation: hero-float 6s ease-in-out infinite;
-}
-.float-card {
-  animation: float-card var(--float-d, 5s) ease-in-out infinite;
-}
-.hero-blob {
-  animation: hero-blob 18s ease-in-out infinite;
-}
-.hero-spin-slow {
-  animation: hero-spin-slow 34s linear infinite;
-}
-.hero-dash {
-  stroke-dasharray: 6 10;
-  animation: hero-dash 26s linear infinite;
-}
-.hero-twinkle {
-  animation: hero-twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
-  animation-delay: var(--twinkle-delay, 0s);
-}
-
-/* ---------------------------------------------------------------------------
-   Border Beam — a light arc that travels around a card's rounded border.
-   (Inspired by Magic UI.) Sits on top of the existing border via a masked
-   conic-gradient ring, so it reads as a glowing highlight sweeping the edge.
---------------------------------------------------------------------------- */
-@property --beam-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes beam-spin {
-  to {
-    --beam-angle: 360deg;
-  }
-}
-.beam-border::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--beam-angle),
-    transparent 0deg,
-    transparent 300deg,
-    #8b5cf6 338deg,
-    #c4b5fd 350deg,
-    transparent 360deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: beam-spin var(--beam-duration, 6s) linear infinite;
-  pointer-events: none;
-}
-
-/* Animated gradient text — for the hero headline + contact email. Pair with a
-   Tailwind bg-gradient + bg-clip-text; this just drifts the gradient. */
-@keyframes gradient-shift {
-  to {
-    background-position: 200% center;
-  }
-}
-.text-shimmer {
-  background-size: 200% auto;
-  animation: gradient-shift 5s linear infinite;
-}
-
-/* Faint dot matrix used as a decorative panel background (Contact). */
-.dot-pattern {
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--accent) 22%, transparent) 1px,
-    transparent 1.5px
-  );
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 75%);
-}
-
-/* Soft dotted grid used behind the hero — intentionally very faint */
-.hero-grid {
-  background-image: radial-gradient(
-    circle at center,
-    color-mix(in oklab, var(--accent) 11%, transparent) 1px,
-    transparent 1.5px
-  );
-  background-size: 38px 38px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 35%, transparent 100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-float,
-  .float-card,
-  .hero-blob,
-  .hero-spin-slow,
-  .hero-dash,
-  .hero-twinkle,
-  .text-shimmer {
-    animation: none !important;
-  }
-  .beam-border::after {
-    animation: none !important;
-    opacity: 0;
+  .container-page {
+    padding-inline: 1.5rem;
   }
 }

@@ -1,83 +1,46 @@
 "use client";
 
-import { Download, Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
+import { Mail } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
 import { content, socials } from "@/lib/content";
-import { SectionHeader } from "@/components/section-header";
-import { Reveal } from "@/components/motion/Reveal";
+import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 
 export function Contact() {
   const { locale } = useLocale();
   const t = content[locale].contact;
-  const status = content[locale].hero.status;
+  const outlined =
+    "inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border-[1.5px] border-band-line px-6 font-semibold text-white hover:border-white";
 
   return (
-    <section id="contact" className="py-12 sm:py-16">
-      <div className="section-container">
-        <SectionHeader index="06" title={t.title} subtitle={t.subtitle} />
+    <footer id="contact" className="bg-band text-white">
+      <div className="container-page pt-16 pb-10 sm:pt-22">
+        <h2 className="max-w-3xl font-display text-3xl font-extrabold tracking-tight sm:text-[40px] sm:leading-tight">
+          {t.title}
+        </h2>
+        <p className="mt-3 text-base text-band-muted sm:text-lg">{t.subtitle}</p>
 
-        <Reveal className="beam-border relative mt-12 overflow-hidden rounded-[28px] border border-border bg-card/60 px-6 py-12 text-center shadow-sm backdrop-blur-xl sm:px-14 sm:py-16">
-          {/* Decorative layers */}
-          <div className="dot-pattern pointer-events-none absolute inset-0" />
-          <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 w-[36rem] max-w-full rounded-full bg-[radial-gradient(ellipse_at_center,rgba(108,99,255,0.28),transparent_70%)]" />
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href={`mailto:${socials.email}`}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-white px-6 font-semibold text-band hover:bg-tint"
+          >
+            <Mail className="size-[18px]" aria-hidden="true" />
+            {t.email}
+          </a>
+          <a href={socials.linkedin} className={outlined}>
+            <LinkedinIcon className="size-4" />
+            {t.linkedin}
+          </a>
+          <a href={socials.github} className={outlined}>
+            <GithubIcon className="size-4" />
+            {t.github}
+          </a>
+        </div>
 
-          <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#6C63FF]/20 bg-[#6C63FF]/[0.07] px-4 py-1.5 text-sm font-medium text-[#6C63FF] dark:bg-[#6C63FF]/12">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#6C63FF] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#6C63FF]" />
-              </span>
-              {status}
-            </span>
-
-            <a
-              href={`mailto:${socials.email}`}
-              className="group mx-auto mt-6 flex max-w-full items-center justify-center text-2xl font-bold tracking-tight sm:text-4xl"
-            >
-              <span className="text-shimmer min-w-0 [overflow-wrap:anywhere] bg-gradient-to-r from-violet-600 via-indigo-500 to-violet-600 bg-clip-text text-transparent dark:from-violet-400 dark:via-indigo-300 dark:to-violet-400">
-                {socials.email}
-              </span>
-            </a>
-
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <a
-                href={`mailto:${socials.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition-[transform,box-shadow] duration-200 hover:scale-[1.03] hover:shadow-xl hover:shadow-violet-600/35 active:scale-95 motion-reduce:transform-none"
-              >
-                <Mail className="h-4 w-4" />
-                {t.emailLabel}
-              </a>
-              <a
-                href={socials.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-5 py-2.5 text-sm font-semibold text-foreground/80 transition-colors hover:border-[#6C63FF]/50 hover:text-[#6C63FF]"
-              >
-                <GithubIcon className="h-4 w-4" />
-                {t.githubLabel}
-              </a>
-              <a
-                href={socials.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-5 py-2.5 text-sm font-semibold text-foreground/80 transition-colors hover:border-[#6C63FF]/50 hover:text-[#6C63FF]"
-              >
-                <LinkedinIcon className="h-4 w-4" />
-                {t.linkedinLabel}
-              </a>
-              <a
-                href={socials.resume}
-                download
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-5 py-2.5 text-sm font-semibold text-foreground/80 transition-colors hover:border-[#6C63FF]/50 hover:text-[#6C63FF]"
-              >
-                <Download className="h-4 w-4" />
-                {t.resumeLabel}
-              </a>
-            </div>
-          </div>
-        </Reveal>
+        <p className="mt-16 border-t border-band-line pt-6 text-sm text-band-muted">
+          © {new Date().getFullYear()} {t.rights}
+        </p>
       </div>
-    </section>
+    </footer>
   );
 }
