@@ -67,7 +67,7 @@ export function Hero() {
       <div className="order-1 flex justify-center md:order-2">
         <div className="relative size-[200px] overflow-hidden rounded-full border-8 border-accent bg-tint sm:size-[340px] sm:border-[12px] lg:size-[400px]">
           <Image
-            src="/najat-portrait.jpg"
+            src="/najat-photo.jpg"
             alt={t.photoAlt}
             fill
             priority
