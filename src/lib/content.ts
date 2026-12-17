@@ -259,6 +259,12 @@ export const content: Record<Locale, ContentShape> = {
       ],
       experience: [
         {
+          period: "Juin – juillet 2026 · Agadir",
+          title: "Stagiaire développeuse logicielle",
+          place:
+            "Développeur Informatique .ma · algorithme de scoring de contenu (Spring Boot) et module de facturation automatique livré à un client (ERPNext, Python)",
+        },
+        {
           period: "Avril – mai 2025 · Guelmim",
           title: "Stagiaire développeuse full-stack",
           place: "EST Guelmim · conception d'ATHÉNAÏA, API REST et 3 profils d'utilisateurs",
@@ -422,6 +428,12 @@ export const content: Record<Locale, ContentShape> = {
         },
       ],
       experience: [
+        {
+          period: "June – July 2026 · Agadir",
+          title: "Software developer intern",
+          place:
+            "Développeur Informatique .ma · content scoring algorithm (Spring Boot) and an automated billing module delivered to a client (ERPNext, Python)",
+        },
         {
           period: "April – May 2025 · Guelmim",
           title: "Full-stack developer intern",
