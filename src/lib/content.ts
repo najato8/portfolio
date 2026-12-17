@@ -238,7 +238,7 @@ export const content: Record<Locale, ContentShape> = {
         { label: "Big Data", items: "Kafka · Spark · Hadoop / HDFS" },
         { label: "Bases de données", items: "MySQL · PostgreSQL · Oracle · NoSQL" },
         { label: "Outils", items: "Git · Docker · Flask" },
-        { label: "Langues", items: "Arabe (langue maternelle) · Français (B2) · Anglais (B2)" },
+        { label: "Langues", items: "Arabe et amazigh (langues maternelles) · Français (B2) · Anglais (B2)" },
       ],
     },
     journey: {
@@ -280,12 +280,16 @@ export const content: Record<Locale, ContentShape> = {
           description: "Encadrement d'enfants et d'adolescents.",
         },
         {
-          period: "2023 – 2024",
+          period: "2024 – 2025",
           title: "Présidente de l'association des étudiants",
           description: "EST Guelmim.",
         },
         { period: "2022 – 2024", title: "Clubs universitaires", description: "Conception d'activités." },
-        { period: "2023", title: "Bénévole en centre de santé", description: "Accueil et accompagnement." },
+        {
+          period: "2023 et 2024",
+          title: "Bénévole au programme national Motatawi3",
+          description: "Missions en établissement de santé : accueil, orientation des patients, traduction.",
+        },
       ],
     },
     contact: {
@@ -398,7 +402,7 @@ export const content: Record<Locale, ContentShape> = {
         { label: "Big Data", items: "Kafka · Spark · Hadoop / HDFS" },
         { label: "Databases", items: "MySQL · PostgreSQL · Oracle · NoSQL" },
         { label: "Tools", items: "Git · Docker · Flask" },
-        { label: "Spoken languages", items: "Arabic (native) · French (B2) · English (B2)" },
+        { label: "Spoken languages", items: "Arabic and Amazigh (native) · French (B2) · English (B2)" },
       ],
     },
     journey: {
@@ -439,9 +443,13 @@ export const content: Record<Locale, ContentShape> = {
           title: "Summer camp counsellor",
           description: "Looked after children and teenagers.",
         },
-        { period: "2023 – 2024", title: "President of the student association", description: "EST Guelmim." },
+        { period: "2024 – 2025", title: "President of the student association", description: "EST Guelmim." },
         { period: "2022 – 2024", title: "University clubs", description: "Designed activities." },
-        { period: "2023", title: "Volunteer at a health centre", description: "Welcoming and supporting patients." },
+        {
+          period: "2023 and 2024",
+          title: "Volunteer, Motatawi3 national programme",
+          description: "Assignments in health facilities: welcoming and guiding patients, translation.",
+        },
       ],
     },
     contact: {
