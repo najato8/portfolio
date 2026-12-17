@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     alternateLocale: "en_US",
-    images: [{ url: "/najat-photo.jpg", width: 800, height: 800, alt: "Najat Oudaoud Ouhmou" }],
+    images: [{ url: "/najat-profil.jpg", width: 800, height: 800, alt: "Najat Oudaoud Ouhmou" }],
   },
   twitter: {
     card: "summary",
     title: meta.title,
     description: meta.description,
-    images: ["/najat-photo.jpg"],
+    images: ["/najat-profil.jpg"],
   },
 };
 
